@@ -6,13 +6,11 @@ import androidx.lifecycle.ViewModel
 import com.hugodev.calculadorabasica.Calculadora.domain.useCase.CalculatorUseCase
 
 class CalculatorViewModel : ViewModel() {
-
     private val calculatorUseCase = CalculatorUseCase()
 
-    // Variables internas para la lógica
     private var primerNumero = 0.0
     private var operacionActual = ""
-    private var esNuevoNumero = true // Indica si el siguiente dígito reemplaza al actual
+    private var esNuevoNumero = true
 
     private val _resultado = MutableLiveData("0")
     val resultado: LiveData<String> = _resultado
@@ -25,11 +23,9 @@ class CalculatorViewModel : ViewModel() {
             _resultado.value = numero
             esNuevoNumero = false
         } else {
-            // Evitar múltiples puntos decimales
             if (numero == "." && _resultado.value?.contains(".") == true) return
             _resultado.value = (_resultado.value ?: "") + numero
         }
-        // Actualizamos la parte de arriba
         _ecuacion.value = (_ecuacion.value ?: "") + numero
     }
 
@@ -37,8 +33,6 @@ class CalculatorViewModel : ViewModel() {
         primerNumero = _resultado.value?.toDoubleOrNull() ?: 0.0
         operacionActual = operacion
         esNuevoNumero = true
-
-        // Formateamos la ecuación de arriba para mostrar la operación
         _ecuacion.value = "$primerNumero $operacion "
     }
 
@@ -62,22 +56,15 @@ class CalculatorViewModel : ViewModel() {
 
     fun calcular() {
         val segundoNumero = _resultado.value?.toDoubleOrNull() ?: 0.0
-
         if (operacionActual.isNotEmpty()) {
-            // Llamamos a tu UseCase con los datos reales
             val resultadoFinal = calculatorUseCase.ejecutar(primerNumero, segundoNumero, operacionActual)
-
-            // Formateamos el resultado para quitar el .0 si es entero
             val resultadoStr = if (resultadoFinal % 1 == 0.0) {
                 resultadoFinal.toInt().toString()
             } else {
                 resultadoFinal.toString()
             }
-
             _ecuacion.value = "$primerNumero $operacionActual $segundoNumero ="
             _resultado.value = resultadoStr
-
-            // Preparar para la siguiente operación
             operacionActual = ""
             esNuevoNumero = true
         }

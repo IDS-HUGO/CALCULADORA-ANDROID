@@ -6,7 +6,7 @@ class Calculator {
             "+" -> a + b
             "-" -> a - b
             "*" -> a * b
-            "/" -> if (b != 0.0) a / b else Double.NaN // Retorna NaN si divide por 0
+            "/" -> if (b != 0.0) a / b else Double.NaN
             else -> 0.0
         }
     }
