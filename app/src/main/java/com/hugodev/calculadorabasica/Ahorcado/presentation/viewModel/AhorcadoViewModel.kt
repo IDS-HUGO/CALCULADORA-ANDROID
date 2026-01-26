@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 
 class AhorcadoViewModel : ViewModel() {
 
-    private val palabras = listOf("ANDROID", "KOTLIN", "ESTUDIO", "COMPUTADORA", "HUGO", "PROGRAMACION")
+    private val palabras = listOf("ANDROID", "KOTLIN", "MOUSE", "CELULAR", "HUGO", "PROGRAMACION")
 
     private val _palabraOculta = MutableLiveData("")
     val palabraOculta: LiveData<String> = _palabraOculta
