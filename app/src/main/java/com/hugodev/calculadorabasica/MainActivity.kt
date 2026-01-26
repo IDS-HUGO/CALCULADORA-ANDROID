@@ -1,10 +1,13 @@
 package com.hugodev.calculadorabasica
 
+import Ahorcado
+import LoginViewModel
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import com.hugodev.calculadorabasica.Ahorcado.presentation.viewModel.AhorcadoViewModel
 import com.hugodev.calculadorabasica.Calculadora.presentation.screen.Calculadora
 import com.hugodev.calculadorabasica.Calculadora.presentation.viewModel.CalculatorViewModel
 import com.hugodev.calculadorabasica.ui.theme.CalculadoraBasicaTheme
@@ -17,7 +20,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CalculadoraBasicaTheme {
-                Calculadora(viewModel = viewModel)
+                Ahorcado(viewModel = AhorcadoViewModel())
             }
         }
     }

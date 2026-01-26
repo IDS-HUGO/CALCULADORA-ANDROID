@@ -38,7 +38,7 @@ fun Calculadora(viewModel: CalculatorViewModel) {
             modifier  = Modifier.weight(0.1f)
         ) {
             Text(
-                text = "Calculadora",
+                text = "Calculadora, aquí pondre funcionalidades a guturo",
                 color = Color.White,
             )
         }
