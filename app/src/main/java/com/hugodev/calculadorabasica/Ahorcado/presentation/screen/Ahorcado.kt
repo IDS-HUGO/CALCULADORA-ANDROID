@@ -34,7 +34,7 @@ fun Ahorcado(viewModel: AhorcadoViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
 
     ) {
-        Text(text = "AHORCADO", style = MaterialTheme.typography.headlineMedium)
+        Text(text = "AHORCADO")
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -46,7 +46,7 @@ fun Ahorcado(viewModel: AhorcadoViewModel) {
 
         Spacer(modifier = Modifier.weight(1f))
 
-        Text(text = palabraVisual, fontSize = 35.sp, style = MaterialTheme.typography.displayMedium)
+        Text(text = palabraVisual, fontSize = 35.sp)
 
         Spacer(modifier = Modifier.weight(1f))
 
