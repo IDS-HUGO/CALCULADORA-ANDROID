@@ -43,10 +43,10 @@ fun Ahorcado(viewModel: AhorcadoViewModel) {
         Spacer(modifier = Modifier.weight(1f))
 
         if (viewModel.gano()) {
-            Text("¡GANASTE! 🎉", color = Color(0xFF2E7D32), fontSize = 30.sp)
+            Text("¡GANASTE! ", color = Color(0xFF2E7D32), fontSize = 30.sp)
             Button(onClick = { viewModel.reiniciarJuego() }) { Text("Jugar de nuevo") }
         } else if (viewModel.perdio()) {
-            Text("PERDISTE 💀", color = Color.Red, fontSize = 30.sp)
+            Text("PERDISTE GG", color = Color.Red, fontSize = 30.sp)
             Button(onClick = { viewModel.reiniciarJuego() }) { Text("Reintentar") }
         } else {
             LazyVerticalGrid(
